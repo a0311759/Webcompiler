@@ -1,0 +1,696 @@
+
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Playground Documentation: HTML, CSS and JavaScript tutorials</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script id="ep-theme">(function(){var r=document.documentElement,t=null;try{t=sessionStorage.getItem('ui-theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);
+document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme');function show(){b.textContent=r.getAttribute('data-theme')==='dark'?'\u2600\ufe0f':'\ud83c\udf19'}show();
+b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{sessionStorage.setItem('ui-theme',n)}catch(e){}show()})})})();</script>
+<style>.res{margin:8px 0 16px}.res iframe{width:100%;height:260px;border:1px solid var(--line);border-radius:8px;background:#fff}p.lbl+pre.ex{margin-top:2px}</style>
+</head><body class="doc">
+<header class="top">
+  <h1>Web Playground</h1>
+  <nav><a href="index.html">Playground</a><a href="documentation.html" aria-current="page">Documentation</a></nav>
+  <button id="theme" title="Toggle dark / light theme" aria-label="Toggle theme">🌙</button>
+  <a class="btn" href="index.html">Open the playground</a>
+</header>
+<main>
+<h2 id="overview">Learn to build web pages</h2>
+<p>This page has four parts: a tutorial on <a href="#html">HTML</a> (the content of a page), one on <a href="#css">CSS</a> (how it looks), one on <a href="#js">JavaScript</a> (how it behaves), and a guide to <a href="#platform">using this platform</a>. Every example is complete: press <b>Show result here</b> to see it, or <b>Open in playground</b> to edit it and run it fullscreen.</p>
+<ul class="toc"><li><a href="#platform">Using this platform</a></li><li><a href="#html">HTML tutorial</a></li><li><a href="#css">CSS tutorial</a></li><li><a href="#js">JavaScript tutorial</a></li><li><a href="#next">Where next</a></li></ul>
+<div class="note">New here? Read the three short tutorials in order. A web page is always the same three layers: HTML says <em>what</em> is on the page, CSS says <em>how it looks</em> and JavaScript says <em>what it does</em>.</div>
+
+<h2 id="platform">Using this platform</h2>
+<p>The playground is a small code editor with a live preview. It runs entirely in your browser: nothing is uploaded and nothing is stored on a server.</p>
+<h3 id="p-files">The three files</h3>
+<p>The editor has three tabs. <b>index.html</b> is the page itself, <b>style.css</b> holds the styles and <b>script.js</b> holds the JavaScript. A new page starts with a working example already in the editor. Click a tab to switch files; each file keeps its own text.</p>
+<p>You do not need to add the files together yourself. When you run, <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> and <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> in your HTML are replaced with the real contents. If your HTML does not contain those two lines, the CSS and JavaScript are still added automatically.</p>
+<h3 id="p-run">Running and closing</h3>
+<ul>
+<li>Press <b>Run</b> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on a Mac).</li>
+<li>The preview fills the whole screen. The navigation bar is hidden and only a small <b>Close</b> button remains in the corner.</li>
+<li>Close it with the button or the <kbd>Esc</kbd> key. Closing only hides the preview: the page keeps running in the background so you can inspect it from the console. <b>Stop</b> in the console bar ends it.</li>
+<li>Run again after every edit; the preview is a fresh copy of your page each time.</li>
+</ul>
+<h3 id="p-console">The console</h3>
+<p>The console under the editor works like the one in a browser's developer tools.</p>
+<ul>
+<li><b>Output:</b> <code>console.log</code>, <code>info</code>, <code>warn</code>, <code>error</code>, <code>table</code>, <code>group</code> / <code>groupEnd</code>, <code>time</code> / <code>timeEnd</code>, <code>count</code>, <code>assert</code>, <code>trace</code> and <code>clear</code> are all supported. Format codes like <code>%s</code>, <code>%d</code> and <code>%o</code> work in the first argument.</li>
+<li><b>Objects and arrays</b> are shown as a collapsed line; click the arrow to open them, including nested ones. Functions, DOM elements, Maps, Sets, dates and errors (with stack) are shown in a readable form.</li>
+<li><b>Errors</b> are red and show where they happened, for example <code>script.js:12</code>. Uncaught errors, failed promises and files that fail to load (such as a broken image address) are all reported. The header shows the number of errors and warnings.</li>
+<li><b>Filter</b> by level (All, Errors, Warnings, Info, Logs) or type some text to show only matching lines.</li>
+<li><b>Command line:</b> type JavaScript at the <code>&gt;</code> prompt at the bottom and press <kbd>Enter</kbd>. It runs inside your page, so you can read and change variables, call your functions and try selectors, for example <code>document.querySelectorAll("li").length</code> or <code>count = 10</code>. <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> bring back earlier commands. Promises show their result when they finish.</li>
+<li><b>Keep</b> stops the console being cleared on every run. <b>Stop</b> ends the page running in the background. <b>Clear</b> empties the console.</li>
+</ul>
+<h3 id="p-examples">Examples, opening and downloading</h3>
+<ul>
+<li>The drop-down loads an example project into all three tabs. This replaces your current code, so download first if you want to keep it.</li>
+<li><b>Open file</b> loads a <code>.html</code>, <code>.css</code> or <code>.js</code> file from your device into the matching tab.</li>
+<li><b>Download file</b> saves the tab you are looking at. <b>Download page</b> saves one self-contained <code>page.html</code> with the CSS and JavaScript included, ready to open in any browser or upload to a web host.</li>
+<li>Your code is kept in the browser tab (session storage) so a reload does not lose it, but it is cleared when the tab is closed. Download anything you want to keep.</li>
+</ul>
+<h3 id="p-editor">Editor features</h3>
+<ul>
+<li>Line numbers, syntax colours for HTML (including embedded style and script), CSS and JavaScript.</li>
+<li><b>Wrap</b> (or <kbd>Alt</kbd>+<kbd>Z</kbd>) wraps long lines instead of scrolling sideways.</li>
+<li>Typing <code>(</code>, <code>[</code>, <code>{</code>, <code>"</code> or <code>'</code> adds the closing character. In HTML, typing the <code>&gt;</code> of an opening tag adds the closing tag.</li>
+<li>Suggestions appear as you type. <kbd>Enter</kbd> or <kbd>Tab</kbd> accepts, <kbd>Esc</kbd> closes, <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens them. Snippets: <code>html5</code> in HTML, <code>flex</code>, <code>grid</code>, <code>media</code> in CSS, <code>for</code>, <code>fn</code>, <code>click</code> in JavaScript.</li>
+<li>The moon button switches between light and dark theme.</li>
+</ul>
+<h3 id="p-limits">Limits worth knowing</h3>
+<ul>
+<li>The preview is a sandboxed frame. <code>localStorage</code>, <code>sessionStorage</code> and cookies are blocked, so wrap them in <code>try/catch</code> or keep data in variables.</li>
+<li>There is only one HTML page. Links to other pages or other files (a second <code>.js</code>, images you saved on your device) will not load. Use full <code>https://</code> addresses or inline <code>data:</code> URIs for images.</li>
+<li><code>fetch</code> and external scripts work only when the other server allows it (CORS) and you are online.</li>
+<li>An infinite loop (<code>while (true) {}</code>) freezes the preview and this tab, since the page runs on the same thread. Reload the tab to recover; your code is restored from session storage.</li>
+<li>Popups and <code>alert</code> / <code>confirm</code> dialogs are allowed, but your browser may block popups.</li>
+</ul>
+
+<h2 id="html">HTML tutorial</h2>
+<p>HTML (HyperText Markup Language) describes the content and structure of a page with <em>elements</em>. In the playground the <b>index.html</b> tab is where you write it.</p>
+<ul class="toc"><li><a href="#h-1">The structure of a page</a></li><li><a href="#h-2">Text</a></li><li><a href="#h-3">Links and images</a></li><li><a href="#h-4">Lists and tables</a></li><li><a href="#h-5">Forms and inputs</a></li><li><a href="#h-6">Page layout elements</a></li><li><a href="#h-7">Attributes: id, class and data-*</a></li><li><a href="#h-8">Interactive elements</a></li></ul>
+<h3 id="h-1">1. The structure of a page</h3>
+<p>Every page is made of <em>elements</em> written as tags: <code>&lt;p&gt;text&lt;/p&gt;</code> has an opening tag, content and a closing tag. <code>&lt;!DOCTYPE html&gt;</code> tells the browser this is modern HTML. <code>&lt;head&gt;</code> holds information about the page (its title, character set, links to CSS); <code>&lt;body&gt;</code> holds what you see.</p>
+<p class="lbl">index.html</p>
+<pre class="ex"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;The structure of a page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My first page&lt;/h1&gt;
+  &lt;p&gt;Hello, this is a paragraph.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;The structure of a page&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;My first page&lt;/h1&gt;\n  &lt;p&gt;Hello, this is a paragraph.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;The structure of a page&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;My first page&lt;/h1&gt;\n  &lt;p&gt;Hello, this is a paragraph.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="h-2">2. Text</h3>
+<p>Headings go from <code>h1</code> (most important) to <code>h6</code>. Use <code>p</code> for paragraphs, <code>strong</code> for important text, <code>em</code> for emphasis, <code>br</code> for a line break and <code>hr</code> for a divider line. <code>blockquote</code> quotes text and <code>code</code> marks code.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;h1&gt;Heading 1&lt;/h1&gt;
+  &lt;h2&gt;Heading 2&lt;/h2&gt;
+  &lt;p&gt;Some &lt;strong&gt;bold&lt;/strong&gt; and &lt;em&gt;italic&lt;/em&gt; text.&lt;br&gt;A new line starts here.&lt;/p&gt;
+  &lt;hr&gt;
+  &lt;blockquote&gt;A quote from someone wise.&lt;/blockquote&gt;
+  &lt;p&gt;Use &lt;code&gt;console.log()&lt;/code&gt; to print.&lt;/p&gt;</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Text&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Heading 1&lt;/h1&gt;\n  &lt;h2&gt;Heading 2&lt;/h2&gt;\n  &lt;p&gt;Some &lt;strong&gt;bold&lt;/strong&gt; and &lt;em&gt;italic&lt;/em&gt; text.&lt;br&gt;A new line starts here.&lt;/p&gt;\n  &lt;hr&gt;\n  &lt;blockquote&gt;A quote from someone wise.&lt;/blockquote&gt;\n  &lt;p&gt;Use &lt;code&gt;console.log()&lt;/code&gt; to print.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Text&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Heading 1&lt;/h1&gt;\n  &lt;h2&gt;Heading 2&lt;/h2&gt;\n  &lt;p&gt;Some &lt;strong&gt;bold&lt;/strong&gt; and &lt;em&gt;italic&lt;/em&gt; text.&lt;br&gt;A new line starts here.&lt;/p&gt;\n  &lt;hr&gt;\n  &lt;blockquote&gt;A quote from someone wise.&lt;/blockquote&gt;\n  &lt;p&gt;Use &lt;code&gt;console.log()&lt;/code&gt; to print.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="h-3">3. Links and images</h3>
+<p><code>a</code> makes a link with <code>href</code>. <code>href="#id"</code> jumps to an element with that id on the same page. <code>img</code> shows a picture: <code>src</code> is the address and <code>alt</code> describes it for people who cannot see it. Here the picture is an SVG written directly in the address (a <em>data URI</em>), so no file is needed.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;&lt;a href=&quot;https://developer.mozilla.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;MDN Web Docs&lt;/a&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;a href=&quot;#bottom&quot;&gt;Jump to the bottom&lt;/a&gt;&lt;/p&gt;
+  &lt;img alt=&quot;A blue circle&quot; width=&quot;80&quot; height=&quot;80&quot;
+       src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 80 80&#x27;%3E%3Ccircle cx=&#x27;40&#x27; cy=&#x27;40&#x27; r=&#x27;36&#x27; fill=&#x27;%232563eb&#x27;/%3E%3C/svg%3E&quot;&gt;
+  &lt;div style=&quot;height:600px&quot;&gt;&lt;/div&gt;
+  &lt;p id=&quot;bottom&quot;&gt;You made it to the bottom.&lt;/p&gt;</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Links and images&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;&lt;a href=\&quot;https://developer.mozilla.org\&quot; target=\&quot;_blank\&quot; rel=\&quot;noopener\&quot;&gt;MDN Web Docs&lt;/a&gt;&lt;/p&gt;\n  &lt;p&gt;&lt;a href=\&quot;#bottom\&quot;&gt;Jump to the bottom&lt;/a&gt;&lt;/p&gt;\n  &lt;img alt=\&quot;A blue circle\&quot; width=\&quot;80\&quot; height=\&quot;80\&quot;\n       src=\&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 80 80&#x27;%3E%3Ccircle cx=&#x27;40&#x27; cy=&#x27;40&#x27; r=&#x27;36&#x27; fill=&#x27;%232563eb&#x27;/%3E%3C/svg%3E\&quot;&gt;\n  &lt;div style=\&quot;height:600px\&quot;&gt;&lt;/div&gt;\n  &lt;p id=\&quot;bottom\&quot;&gt;You made it to the bottom.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Links and images&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;&lt;a href=\&quot;https://developer.mozilla.org\&quot; target=\&quot;_blank\&quot; rel=\&quot;noopener\&quot;&gt;MDN Web Docs&lt;/a&gt;&lt;/p&gt;\n  &lt;p&gt;&lt;a href=\&quot;#bottom\&quot;&gt;Jump to the bottom&lt;/a&gt;&lt;/p&gt;\n  &lt;img alt=\&quot;A blue circle\&quot; width=\&quot;80\&quot; height=\&quot;80\&quot;\n       src=\&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 80 80&#x27;%3E%3Ccircle cx=&#x27;40&#x27; cy=&#x27;40&#x27; r=&#x27;36&#x27; fill=&#x27;%232563eb&#x27;/%3E%3C/svg%3E\&quot;&gt;\n  &lt;div style=\&quot;height:600px\&quot;&gt;&lt;/div&gt;\n  &lt;p id=\&quot;bottom\&quot;&gt;You made it to the bottom.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="h-4">4. Lists and tables</h3>
+<p><code>ul</code> is a bulleted list, <code>ol</code> a numbered one, and each item is an <code>li</code>. A <code>table</code> has rows (<code>tr</code>) made of header cells (<code>th</code>) and data cells (<code>td</code>); <code>thead</code> and <code>tbody</code> group them.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;h3&gt;Shopping&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Milk&lt;/li&gt;
+    &lt;li&gt;Bread&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Preheat the oven&lt;/li&gt;
+    &lt;li&gt;Bake&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;table border=&quot;1&quot; cellpadding=&quot;6&quot;&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Ann&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Bo&lt;/td&gt;&lt;td&gt;75&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Lists and tables&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h3&gt;Shopping&lt;/h3&gt;\n  &lt;ul&gt;\n    &lt;li&gt;Milk&lt;/li&gt;\n    &lt;li&gt;Bread&lt;/li&gt;\n  &lt;/ul&gt;\n  &lt;ol&gt;\n    &lt;li&gt;Preheat the oven&lt;/li&gt;\n    &lt;li&gt;Bake&lt;/li&gt;\n  &lt;/ol&gt;\n  &lt;table border=\&quot;1\&quot; cellpadding=\&quot;6\&quot;&gt;\n    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;&lt;td&gt;Ann&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;td&gt;Bo&lt;/td&gt;&lt;td&gt;75&lt;/td&gt;&lt;/tr&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Lists and tables&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h3&gt;Shopping&lt;/h3&gt;\n  &lt;ul&gt;\n    &lt;li&gt;Milk&lt;/li&gt;\n    &lt;li&gt;Bread&lt;/li&gt;\n  &lt;/ul&gt;\n  &lt;ol&gt;\n    &lt;li&gt;Preheat the oven&lt;/li&gt;\n    &lt;li&gt;Bake&lt;/li&gt;\n  &lt;/ol&gt;\n  &lt;table border=\&quot;1\&quot; cellpadding=\&quot;6\&quot;&gt;\n    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Score&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;\n    &lt;tbody&gt;\n      &lt;tr&gt;&lt;td&gt;Ann&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;td&gt;Bo&lt;/td&gt;&lt;td&gt;75&lt;/td&gt;&lt;/tr&gt;\n    &lt;/tbody&gt;\n  &lt;/table&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="h-5">5. Forms and inputs</h3>
+<p>A <code>form</code> collects input. Each <code>input</code> has a <code>type</code> (<code>text</code>, <code>number</code>, <code>checkbox</code>, <code>radio</code>, <code>date</code>, <code>color</code>, <code>range</code> and more); <code>label</code> names it and makes it easier to click. <code>select</code> is a drop-down and <code>textarea</code> a multi-line box. JavaScript reads the values and calls <code>preventDefault()</code> so the page does not reload.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;form id=&quot;f&quot;&gt;
+    &lt;p&gt;&lt;label&gt;Name: &lt;input name=&quot;name&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Age: &lt;input name=&quot;age&quot; type=&quot;number&quot; min=&quot;0&quot; value=&quot;18&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;&lt;input name=&quot;news&quot; type=&quot;checkbox&quot;&gt; Subscribe&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Colour:
+      &lt;select name=&quot;color&quot;&gt;
+        &lt;option&gt;red&lt;/option&gt;
+        &lt;option&gt;green&lt;/option&gt;
+      &lt;/select&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Note:&lt;br&gt;&lt;textarea name=&quot;note&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;button&gt;Send&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>document.getElementById(&quot;f&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  document.getElementById(&quot;out&quot;).textContent = JSON.stringify(data, null, 2);
+  console.log(data);
+});
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Forms and inputs&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;form id=\&quot;f\&quot;&gt;\n    &lt;p&gt;&lt;label&gt;Name: &lt;input name=\&quot;name\&quot; required&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;Age: &lt;input name=\&quot;age\&quot; type=\&quot;number\&quot; min=\&quot;0\&quot; value=\&quot;18\&quot;&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;&lt;input name=\&quot;news\&quot; type=\&quot;checkbox\&quot;&gt; Subscribe&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;Colour:\n      &lt;select name=\&quot;color\&quot;&gt;\n        &lt;option&gt;red&lt;/option&gt;\n        &lt;option&gt;green&lt;/option&gt;\n      &lt;/select&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;Note:&lt;br&gt;&lt;textarea name=\&quot;note\&quot; rows=\&quot;3\&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;button&gt;Send&lt;/button&gt;\n  &lt;/form&gt;\n  &lt;pre id=\&quot;out\&quot;&gt;&lt;/pre&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.getElementById(\&quot;f\&quot;).addEventListener(\&quot;submit\&quot;, (e) =&gt; {\n  e.preventDefault();\n  const data = Object.fromEntries(new FormData(e.target));\n  document.getElementById(\&quot;out\&quot;).textContent = JSON.stringify(data, null, 2);\n  console.log(data);\n});\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Forms and inputs&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;form id=\&quot;f\&quot;&gt;\n    &lt;p&gt;&lt;label&gt;Name: &lt;input name=\&quot;name\&quot; required&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;Age: &lt;input name=\&quot;age\&quot; type=\&quot;number\&quot; min=\&quot;0\&quot; value=\&quot;18\&quot;&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;&lt;input name=\&quot;news\&quot; type=\&quot;checkbox\&quot;&gt; Subscribe&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;Colour:\n      &lt;select name=\&quot;color\&quot;&gt;\n        &lt;option&gt;red&lt;/option&gt;\n        &lt;option&gt;green&lt;/option&gt;\n      &lt;/select&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;p&gt;&lt;label&gt;Note:&lt;br&gt;&lt;textarea name=\&quot;note\&quot; rows=\&quot;3\&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;/p&gt;\n    &lt;button&gt;Send&lt;/button&gt;\n  &lt;/form&gt;\n  &lt;pre id=\&quot;out\&quot;&gt;&lt;/pre&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;document.getElementById(\&quot;f\&quot;).addEventListener(\&quot;submit\&quot;, (e) =&gt; {\n  e.preventDefault();\n  const data = Object.fromEntries(new FormData(e.target));\n  document.getElementById(\&quot;out\&quot;).textContent = JSON.stringify(data, null, 2);\n  console.log(data);\n});\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="h-6">6. Page layout elements</h3>
+<p>Semantic elements describe the role of each part: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code> and <code>footer</code>. They look the same as <code>div</code> but help screen readers, search engines and you. <code>div</code> (block) and <code>span</code> (inline) are neutral containers for styling.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;header&gt;&lt;h1&gt;My Blog&lt;/h1&gt;&lt;nav&gt;&lt;a href=&quot;#a&quot;&gt;Home&lt;/a&gt; | &lt;a href=&quot;#b&quot;&gt;About&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;First post&lt;/h2&gt;
+      &lt;p&gt;Posted by &lt;span class=&quot;author&quot;&gt;Ann&lt;/span&gt;.&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;aside&gt;Related links&lt;/aside&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&amp;copy; 2026 My Blog&lt;/footer&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>header, footer { background: #e5e7eb; padding: 8px 16px; }
+main { display: flex; gap: 16px; padding: 16px; }
+article { flex: 1; }
+aside { width: 140px; background: #fef3c7; padding: 8px; }
+.author { color: #2563eb; font-weight: bold; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Page layout elements&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;header&gt;&lt;h1&gt;My Blog&lt;/h1&gt;&lt;nav&gt;&lt;a href=\&quot;#a\&quot;&gt;Home&lt;/a&gt; | &lt;a href=\&quot;#b\&quot;&gt;About&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;\n  &lt;main&gt;\n    &lt;article&gt;\n      &lt;h2&gt;First post&lt;/h2&gt;\n      &lt;p&gt;Posted by &lt;span class=\&quot;author\&quot;&gt;Ann&lt;/span&gt;.&lt;/p&gt;\n    &lt;/article&gt;\n    &lt;aside&gt;Related links&lt;/aside&gt;\n  &lt;/main&gt;\n  &lt;footer&gt;&amp;copy; 2026 My Blog&lt;/footer&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;header, footer { background: #e5e7eb; padding: 8px 16px; }\nmain { display: flex; gap: 16px; padding: 16px; }\narticle { flex: 1; }\naside { width: 140px; background: #fef3c7; padding: 8px; }\n.author { color: #2563eb; font-weight: bold; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Page layout elements&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;header&gt;&lt;h1&gt;My Blog&lt;/h1&gt;&lt;nav&gt;&lt;a href=\&quot;#a\&quot;&gt;Home&lt;/a&gt; | &lt;a href=\&quot;#b\&quot;&gt;About&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;\n  &lt;main&gt;\n    &lt;article&gt;\n      &lt;h2&gt;First post&lt;/h2&gt;\n      &lt;p&gt;Posted by &lt;span class=\&quot;author\&quot;&gt;Ann&lt;/span&gt;.&lt;/p&gt;\n    &lt;/article&gt;\n    &lt;aside&gt;Related links&lt;/aside&gt;\n  &lt;/main&gt;\n  &lt;footer&gt;&amp;copy; 2026 My Blog&lt;/footer&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;header, footer { background: #e5e7eb; padding: 8px 16px; }\nmain { display: flex; gap: 16px; padding: 16px; }\narticle { flex: 1; }\naside { width: 140px; background: #fef3c7; padding: 8px; }\n.author { color: #2563eb; font-weight: bold; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="h-7">7. Attributes: id, class and data-*</h3>
+<p>Attributes add information to a tag. <code>id</code> is a unique name (use it for one element), <code>class</code> is a shared name (use it for groups) and both are how CSS and JavaScript find elements. <code>data-something</code> attributes store your own values, readable in JavaScript as <code>element.dataset.something</code>. <code>hidden</code> hides an element and <code>title</code> adds a tooltip.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p id=&quot;intro&quot; class=&quot;note big&quot; title=&quot;Hover me&quot;&gt;Hover for a tooltip.&lt;/p&gt;
+  &lt;button data-color=&quot;tomato&quot;&gt;Tomato&lt;/button&gt;
+  &lt;button data-color=&quot;seagreen&quot;&gt;Sea green&lt;/button&gt;
+  &lt;p hidden&gt;You cannot see me.&lt;/p&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>.note { padding: 8px; border: 1px solid #ccc; }
+.big { font-size: 1.4em; }
+</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>document.querySelectorAll(&quot;button&quot;).forEach((b) =&gt; {
+  b.addEventListener(&quot;click&quot;, () =&gt; {
+    document.getElementById(&quot;intro&quot;).style.background = b.dataset.color;
+  });
+});
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Attributes: id, class and data-*&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p id=\&quot;intro\&quot; class=\&quot;note big\&quot; title=\&quot;Hover me\&quot;&gt;Hover for a tooltip.&lt;/p&gt;\n  &lt;button data-color=\&quot;tomato\&quot;&gt;Tomato&lt;/button&gt;\n  &lt;button data-color=\&quot;seagreen\&quot;&gt;Sea green&lt;/button&gt;\n  &lt;p hidden&gt;You cannot see me.&lt;/p&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.note { padding: 8px; border: 1px solid #ccc; }\n.big { font-size: 1.4em; }\n&quot;, &quot;js&quot;: &quot;document.querySelectorAll(\&quot;button\&quot;).forEach((b) =&gt; {\n  b.addEventListener(\&quot;click\&quot;, () =&gt; {\n    document.getElementById(\&quot;intro\&quot;).style.background = b.dataset.color;\n  });\n});\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Attributes: id, class and data-*&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p id=\&quot;intro\&quot; class=\&quot;note big\&quot; title=\&quot;Hover me\&quot;&gt;Hover for a tooltip.&lt;/p&gt;\n  &lt;button data-color=\&quot;tomato\&quot;&gt;Tomato&lt;/button&gt;\n  &lt;button data-color=\&quot;seagreen\&quot;&gt;Sea green&lt;/button&gt;\n  &lt;p hidden&gt;You cannot see me.&lt;/p&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.note { padding: 8px; border: 1px solid #ccc; }\n.big { font-size: 1.4em; }\n&quot;, &quot;js&quot;: &quot;document.querySelectorAll(\&quot;button\&quot;).forEach((b) =&gt; {\n  b.addEventListener(\&quot;click\&quot;, () =&gt; {\n    document.getElementById(\&quot;intro\&quot;).style.background = b.dataset.color;\n  });\n});\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="h-8">8. Interactive elements</h3>
+<p><code>details</code> and <code>summary</code> make an expandable section without any JavaScript. <code>progress</code> and <code>meter</code> show amounts. <code>canvas</code> is a blank drawing surface you paint with JavaScript.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;details open&gt;
+    &lt;summary&gt;Click to expand&lt;/summary&gt;
+    &lt;p&gt;Hidden content appears here.&lt;/p&gt;
+  &lt;/details&gt;
+  &lt;p&gt;Loading: &lt;progress value=&quot;40&quot; max=&quot;100&quot;&gt;&lt;/progress&gt;&lt;/p&gt;
+  &lt;p&gt;Battery: &lt;meter value=&quot;0.7&quot; min=&quot;0&quot; max=&quot;1&quot;&gt;&lt;/meter&gt;&lt;/p&gt;
+  &lt;canvas id=&quot;c&quot; width=&quot;200&quot; height=&quot;100&quot; style=&quot;border:1px solid #999&quot;&gt;&lt;/canvas&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>const ctx = document.getElementById(&quot;c&quot;).getContext(&quot;2d&quot;);
+ctx.fillStyle = &quot;#2563eb&quot;;
+ctx.fillRect(20, 20, 80, 60);
+ctx.fillStyle = &quot;#f43f5e&quot;;
+ctx.beginPath();
+ctx.arc(150, 50, 30, 0, Math.PI * 2);
+ctx.fill();
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Interactive elements&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;details open&gt;\n    &lt;summary&gt;Click to expand&lt;/summary&gt;\n    &lt;p&gt;Hidden content appears here.&lt;/p&gt;\n  &lt;/details&gt;\n  &lt;p&gt;Loading: &lt;progress value=\&quot;40\&quot; max=\&quot;100\&quot;&gt;&lt;/progress&gt;&lt;/p&gt;\n  &lt;p&gt;Battery: &lt;meter value=\&quot;0.7\&quot; min=\&quot;0\&quot; max=\&quot;1\&quot;&gt;&lt;/meter&gt;&lt;/p&gt;\n  &lt;canvas id=\&quot;c\&quot; width=\&quot;200\&quot; height=\&quot;100\&quot; style=\&quot;border:1px solid #999\&quot;&gt;&lt;/canvas&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const ctx = document.getElementById(\&quot;c\&quot;).getContext(\&quot;2d\&quot;);\nctx.fillStyle = \&quot;#2563eb\&quot;;\nctx.fillRect(20, 20, 80, 60);\nctx.fillStyle = \&quot;#f43f5e\&quot;;\nctx.beginPath();\nctx.arc(150, 50, 30, 0, Math.PI * 2);\nctx.fill();\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Interactive elements&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;details open&gt;\n    &lt;summary&gt;Click to expand&lt;/summary&gt;\n    &lt;p&gt;Hidden content appears here.&lt;/p&gt;\n  &lt;/details&gt;\n  &lt;p&gt;Loading: &lt;progress value=\&quot;40\&quot; max=\&quot;100\&quot;&gt;&lt;/progress&gt;&lt;/p&gt;\n  &lt;p&gt;Battery: &lt;meter value=\&quot;0.7\&quot; min=\&quot;0\&quot; max=\&quot;1\&quot;&gt;&lt;/meter&gt;&lt;/p&gt;\n  &lt;canvas id=\&quot;c\&quot; width=\&quot;200\&quot; height=\&quot;100\&quot; style=\&quot;border:1px solid #999\&quot;&gt;&lt;/canvas&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const ctx = document.getElementById(\&quot;c\&quot;).getContext(\&quot;2d\&quot;);\nctx.fillStyle = \&quot;#2563eb\&quot;;\nctx.fillRect(20, 20, 80, 60);\nctx.fillStyle = \&quot;#f43f5e\&quot;;\nctx.beginPath();\nctx.arc(150, 50, 30, 0, Math.PI * 2);\nctx.fill();\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+
+<h2 id="css">CSS tutorial</h2>
+<p>CSS (Cascading Style Sheets) controls colours, spacing, fonts and layout. In the playground, write it in the <b>style.css</b> tab; the examples below show only the body of the HTML and the CSS.</p>
+<ul class="toc"><li><a href="#c-1">Selectors and colours</a></li><li><a href="#c-2">The box model</a></li><li><a href="#c-3">Text and fonts</a></li><li><a href="#c-4">Flexbox</a></li><li><a href="#c-5">Grid</a></li><li><a href="#c-6">Positioning</a></li><li><a href="#c-7">Responsive design</a></li><li><a href="#c-8">Custom properties (variables)</a></li><li><a href="#c-9">Transitions and animations</a></li></ul>
+<h3 id="c-1">1. Selectors and colours</h3>
+<p>A CSS rule is <code>selector { property: value; }</code>. Selectors pick elements: <code>p</code> (all paragraphs), <code>.note</code> (class), <code>#title</code> (id), <code>ul li</code> (a li inside a ul), <code>a:hover</code> (while the mouse is over it). Colours can be names, hex (<code>#2563eb</code>), <code>rgb()</code>, <code>hsl()</code> or with transparency (<code>rgba(0,0,0,.5)</code>).</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;h1 id=&quot;title&quot;&gt;Selectors&lt;/h1&gt;
+  &lt;p&gt;A normal paragraph.&lt;/p&gt;
+  &lt;p class=&quot;note&quot;&gt;A note paragraph.&lt;/p&gt;
+  &lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two&lt;/li&gt;&lt;/ul&gt;
+  &lt;a href=&quot;#&quot;&gt;Hover this link&lt;/a&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>#title { color: #2563eb; }
+p { color: #374151; }
+.note { background: hsl(48 96% 89%); padding: 8px; border-left: 4px solid orange; }
+ul li { color: rgb(220, 38, 38); }
+a { color: seagreen; }
+a:hover { color: black; background: yellow; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Selectors and colours&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1 id=\&quot;title\&quot;&gt;Selectors&lt;/h1&gt;\n  &lt;p&gt;A normal paragraph.&lt;/p&gt;\n  &lt;p class=\&quot;note\&quot;&gt;A note paragraph.&lt;/p&gt;\n  &lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two&lt;/li&gt;&lt;/ul&gt;\n  &lt;a href=\&quot;#\&quot;&gt;Hover this link&lt;/a&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;#title { color: #2563eb; }\np { color: #374151; }\n.note { background: hsl(48 96% 89%); padding: 8px; border-left: 4px solid orange; }\nul li { color: rgb(220, 38, 38); }\na { color: seagreen; }\na:hover { color: black; background: yellow; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Selectors and colours&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1 id=\&quot;title\&quot;&gt;Selectors&lt;/h1&gt;\n  &lt;p&gt;A normal paragraph.&lt;/p&gt;\n  &lt;p class=\&quot;note\&quot;&gt;A note paragraph.&lt;/p&gt;\n  &lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two&lt;/li&gt;&lt;/ul&gt;\n  &lt;a href=\&quot;#\&quot;&gt;Hover this link&lt;/a&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;#title { color: #2563eb; }\np { color: #374151; }\n.note { background: hsl(48 96% 89%); padding: 8px; border-left: 4px solid orange; }\nul li { color: rgb(220, 38, 38); }\na { color: seagreen; }\na:hover { color: black; background: yellow; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-2">2. The box model</h3>
+<p>Every element is a box: <em>content</em>, then <em>padding</em> (space inside), <em>border</em>, and <em>margin</em> (space outside). <code>box-sizing: border-box</code> makes <code>width</code> include padding and border, which is easier to reason about. <code>border-radius</code> rounds corners.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;div class=&quot;box&quot;&gt;Box one&lt;/div&gt;
+  &lt;div class=&quot;box wide&quot;&gt;Box two&lt;/div&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>* { box-sizing: border-box; }
+.box {
+  width: 200px;
+  padding: 20px;
+  border: 4px solid #2563eb;
+  border-radius: 12px;
+  margin: 16px;
+  background: #dbeafe;
+}
+.wide { width: 320px; margin-left: 40px; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;The box model&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;box\&quot;&gt;Box one&lt;/div&gt;\n  &lt;div class=\&quot;box wide\&quot;&gt;Box two&lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;* { box-sizing: border-box; }\n.box {\n  width: 200px;\n  padding: 20px;\n  border: 4px solid #2563eb;\n  border-radius: 12px;\n  margin: 16px;\n  background: #dbeafe;\n}\n.wide { width: 320px; margin-left: 40px; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;The box model&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;box\&quot;&gt;Box one&lt;/div&gt;\n  &lt;div class=\&quot;box wide\&quot;&gt;Box two&lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;* { box-sizing: border-box; }\n.box {\n  width: 200px;\n  padding: 20px;\n  border: 4px solid #2563eb;\n  border-radius: 12px;\n  margin: 16px;\n  background: #dbeafe;\n}\n.wide { width: 320px; margin-left: 40px; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-3">3. Text and fonts</h3>
+<p>Control text with <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>line-height</code>, <code>color</code>, <code>text-align</code>, <code>text-transform</code>, <code>letter-spacing</code> and <code>text-decoration</code>. Use <code>rem</code> (relative to the page font size) for scalable sizes.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;h1&gt;Typography&lt;/h1&gt;
+  &lt;p class=&quot;lead&quot;&gt;A larger introduction paragraph with spacing.&lt;/p&gt;
+  &lt;p class=&quot;shout&quot;&gt;make me loud&lt;/p&gt;
+  &lt;p&gt;&lt;a href=&quot;#&quot;&gt;An underlined link&lt;/a&gt; and &lt;a class=&quot;plain&quot; href=&quot;#&quot;&gt;a plain link&lt;/a&gt;.&lt;/p&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>body { font-family: Georgia, serif; line-height: 1.6; padding: 16px; }
+h1 { font-family: system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+.lead { font-size: 1.25rem; color: #4b5563; }
+.shout { text-transform: uppercase; letter-spacing: 0.15em; text-align: center; font-weight: bold; }
+.plain { text-decoration: none; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Text and fonts&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Typography&lt;/h1&gt;\n  &lt;p class=\&quot;lead\&quot;&gt;A larger introduction paragraph with spacing.&lt;/p&gt;\n  &lt;p class=\&quot;shout\&quot;&gt;make me loud&lt;/p&gt;\n  &lt;p&gt;&lt;a href=\&quot;#\&quot;&gt;An underlined link&lt;/a&gt; and &lt;a class=\&quot;plain\&quot; href=\&quot;#\&quot;&gt;a plain link&lt;/a&gt;.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;body { font-family: Georgia, serif; line-height: 1.6; padding: 16px; }\nh1 { font-family: system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; }\n.lead { font-size: 1.25rem; color: #4b5563; }\n.shout { text-transform: uppercase; letter-spacing: 0.15em; text-align: center; font-weight: bold; }\n.plain { text-decoration: none; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Text and fonts&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Typography&lt;/h1&gt;\n  &lt;p class=\&quot;lead\&quot;&gt;A larger introduction paragraph with spacing.&lt;/p&gt;\n  &lt;p class=\&quot;shout\&quot;&gt;make me loud&lt;/p&gt;\n  &lt;p&gt;&lt;a href=\&quot;#\&quot;&gt;An underlined link&lt;/a&gt; and &lt;a class=\&quot;plain\&quot; href=\&quot;#\&quot;&gt;a plain link&lt;/a&gt;.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;body { font-family: Georgia, serif; line-height: 1.6; padding: 16px; }\nh1 { font-family: system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; }\n.lead { font-size: 1.25rem; color: #4b5563; }\n.shout { text-transform: uppercase; letter-spacing: 0.15em; text-align: center; font-weight: bold; }\n.plain { text-decoration: none; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-4">4. Flexbox</h3>
+<p>Flexbox lays children out in a row or column. On the container: <code>display: flex</code>, <code>flex-direction</code>, <code>justify-content</code> (along the main axis), <code>align-items</code> (across it), <code>gap</code> and <code>flex-wrap</code>. On children, <code>flex: 1</code> makes them share the free space.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;nav class=&quot;bar&quot;&gt;
+    &lt;strong&gt;Logo&lt;/strong&gt;
+    &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;
+    &lt;button&gt;Sign in&lt;/button&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;3 (grows)&lt;/div&gt;
+  &lt;/div&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>.bar { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: #1f2937; color: white; }
+.bar a { color: #93c5fd; }
+.bar button { margin-left: auto; }
+.row { display: flex; gap: 8px; margin: 16px; }
+.row div { background: #fde68a; padding: 16px; }
+.row .grow { flex: 1; background: #bbf7d0; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Flexbox&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;nav class=\&quot;bar\&quot;&gt;\n    &lt;strong&gt;Logo&lt;/strong&gt;\n    &lt;a href=\&quot;#\&quot;&gt;Home&lt;/a&gt;&lt;a href=\&quot;#\&quot;&gt;About&lt;/a&gt;\n    &lt;button&gt;Sign in&lt;/button&gt;\n  &lt;/nav&gt;\n  &lt;div class=\&quot;row\&quot;&gt;\n    &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div class=\&quot;grow\&quot;&gt;3 (grows)&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.bar { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: #1f2937; color: white; }\n.bar a { color: #93c5fd; }\n.bar button { margin-left: auto; }\n.row { display: flex; gap: 8px; margin: 16px; }\n.row div { background: #fde68a; padding: 16px; }\n.row .grow { flex: 1; background: #bbf7d0; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Flexbox&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;nav class=\&quot;bar\&quot;&gt;\n    &lt;strong&gt;Logo&lt;/strong&gt;\n    &lt;a href=\&quot;#\&quot;&gt;Home&lt;/a&gt;&lt;a href=\&quot;#\&quot;&gt;About&lt;/a&gt;\n    &lt;button&gt;Sign in&lt;/button&gt;\n  &lt;/nav&gt;\n  &lt;div class=\&quot;row\&quot;&gt;\n    &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div class=\&quot;grow\&quot;&gt;3 (grows)&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.bar { display: flex; align-items: center; gap: 16px; padding: 8px 16px; background: #1f2937; color: white; }\n.bar a { color: #93c5fd; }\n.bar button { margin-left: auto; }\n.row { display: flex; gap: 8px; margin: 16px; }\n.row div { background: #fde68a; padding: 16px; }\n.row .grow { flex: 1; background: #bbf7d0; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-5">5. Grid</h3>
+<p>Grid lays items out in rows <em>and</em> columns. <code>grid-template-columns: repeat(3, 1fr)</code> makes three equal columns; <code>repeat(auto-fit, minmax(120px, 1fr))</code> makes as many columns as fit. Children can span with <code>grid-column: span 2</code>.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;div class=&quot;grid&quot;&gt;
+    &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;
+    &lt;div class=&quot;wide&quot;&gt;4 (spans 2)&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;
+  &lt;/div&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+.grid div { background: #c7d2fe; padding: 24px; border-radius: 8px; text-align: center; }
+.wide { grid-column: span 2; background: #fbcfe8 !important; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Grid&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;grid\&quot;&gt;\n    &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;\n    &lt;div class=\&quot;wide\&quot;&gt;4 (spans 2)&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\n  gap: 12px;\n  padding: 16px;\n}\n.grid div { background: #c7d2fe; padding: 24px; border-radius: 8px; text-align: center; }\n.wide { grid-column: span 2; background: #fbcfe8 !important; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Grid&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;grid\&quot;&gt;\n    &lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;\n    &lt;div class=\&quot;wide\&quot;&gt;4 (spans 2)&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\n  gap: 12px;\n  padding: 16px;\n}\n.grid div { background: #c7d2fe; padding: 24px; border-radius: 8px; text-align: center; }\n.wide { grid-column: span 2; background: #fbcfe8 !important; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-6">6. Positioning</h3>
+<p><code>position: relative</code> keeps an element in place but lets you offset it and makes it the anchor for absolutely positioned children. <code>absolute</code> places an element relative to that anchor, <code>fixed</code> relative to the window, and <code>sticky</code> keeps it in view while scrolling. <code>z-index</code> decides which overlaps which.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;div class=&quot;photo&quot;&gt;
+    &lt;span class=&quot;badge&quot;&gt;NEW&lt;/span&gt;
+    Card
+  &lt;/div&gt;
+  &lt;div class=&quot;sticky&quot;&gt;Sticky header&lt;/div&gt;
+  &lt;div style=&quot;height:800px;padding:8px&quot;&gt;Scroll down...&lt;/div&gt;
+  &lt;button class=&quot;fab&quot;&gt;+&lt;/button&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>.photo { position: relative; width: 220px; height: 120px; margin: 16px; background: #e0e7ff; display: grid; place-items: center; border-radius: 8px; }
+.badge { position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; padding: 2px 8px; border-radius: 99px; font-size: 12px; }
+.sticky { position: sticky; top: 0; background: #fde68a; padding: 8px; }
+.fab { position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #2563eb; color: white; font-size: 24px; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Positioning&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;photo\&quot;&gt;\n    &lt;span class=\&quot;badge\&quot;&gt;NEW&lt;/span&gt;\n    Card\n  &lt;/div&gt;\n  &lt;div class=\&quot;sticky\&quot;&gt;Sticky header&lt;/div&gt;\n  &lt;div style=\&quot;height:800px;padding:8px\&quot;&gt;Scroll down...&lt;/div&gt;\n  &lt;button class=\&quot;fab\&quot;&gt;+&lt;/button&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.photo { position: relative; width: 220px; height: 120px; margin: 16px; background: #e0e7ff; display: grid; place-items: center; border-radius: 8px; }\n.badge { position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; padding: 2px 8px; border-radius: 99px; font-size: 12px; }\n.sticky { position: sticky; top: 0; background: #fde68a; padding: 8px; }\n.fab { position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #2563eb; color: white; font-size: 24px; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Positioning&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;photo\&quot;&gt;\n    &lt;span class=\&quot;badge\&quot;&gt;NEW&lt;/span&gt;\n    Card\n  &lt;/div&gt;\n  &lt;div class=\&quot;sticky\&quot;&gt;Sticky header&lt;/div&gt;\n  &lt;div style=\&quot;height:800px;padding:8px\&quot;&gt;Scroll down...&lt;/div&gt;\n  &lt;button class=\&quot;fab\&quot;&gt;+&lt;/button&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.photo { position: relative; width: 220px; height: 120px; margin: 16px; background: #e0e7ff; display: grid; place-items: center; border-radius: 8px; }\n.badge { position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; padding: 2px 8px; border-radius: 99px; font-size: 12px; }\n.sticky { position: sticky; top: 0; background: #fde68a; padding: 8px; }\n.fab { position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #2563eb; color: white; font-size: 24px; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-7">7. Responsive design</h3>
+<p>A media query applies CSS only when a condition is true, such as <code>@media (max-width: 600px)</code>. Build the small-screen layout first, then add rules for wider screens. <code>max-width</code> and <code>clamp()</code> keep text and boxes comfortable at any size. Resize the browser window to see it change.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;div class=&quot;cols&quot;&gt;
+    &lt;div&gt;One&lt;/div&gt;&lt;div&gt;Two&lt;/div&gt;&lt;div&gt;Three&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;h1&gt;Fluid heading&lt;/h1&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>.cols { display: grid; gap: 12px; padding: 12px; }
+.cols div { background: #bae6fd; padding: 24px; }
+
+@media (min-width: 600px) {
+  .cols { grid-template-columns: repeat(3, 1fr); }
+}
+
+h1 { font-size: clamp(1.4rem, 5vw, 3rem); padding: 0 12px; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Responsive design&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;cols\&quot;&gt;\n    &lt;div&gt;One&lt;/div&gt;&lt;div&gt;Two&lt;/div&gt;&lt;div&gt;Three&lt;/div&gt;\n  &lt;/div&gt;\n  &lt;h1&gt;Fluid heading&lt;/h1&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.cols { display: grid; gap: 12px; padding: 12px; }\n.cols div { background: #bae6fd; padding: 24px; }\n\n@media (min-width: 600px) {\n  .cols { grid-template-columns: repeat(3, 1fr); }\n}\n\nh1 { font-size: clamp(1.4rem, 5vw, 3rem); padding: 0 12px; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Responsive design&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;cols\&quot;&gt;\n    &lt;div&gt;One&lt;/div&gt;&lt;div&gt;Two&lt;/div&gt;&lt;div&gt;Three&lt;/div&gt;\n  &lt;/div&gt;\n  &lt;h1&gt;Fluid heading&lt;/h1&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.cols { display: grid; gap: 12px; padding: 12px; }\n.cols div { background: #bae6fd; padding: 24px; }\n\n@media (min-width: 600px) {\n  .cols { grid-template-columns: repeat(3, 1fr); }\n}\n\nh1 { font-size: clamp(1.4rem, 5vw, 3rem); padding: 0 12px; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-8">8. Custom properties (variables)</h3>
+<p>Custom properties start with <code>--</code> and are read with <code>var()</code>. Define them on <code>:root</code> to reuse colours and sizes everywhere, and override them inside a class to create themes. <code>calc()</code> does maths with mixed units.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;div class=&quot;card&quot;&gt;Default theme&lt;/div&gt;
+  &lt;div class=&quot;card dark&quot;&gt;Dark theme&lt;/div&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>
+:root { --accent: #2563eb; --radius: 12px; --pad: 16px; }
+.card { background: white; color: #111; border: 2px solid var(--accent); border-radius: var(--radius); padding: var(--pad); margin: calc(var(--pad) / 2); }
+.dark { --accent: #f472b6; background: #111827; color: white; }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Custom properties (variables)&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;card\&quot;&gt;Default theme&lt;/div&gt;\n  &lt;div class=\&quot;card dark\&quot;&gt;Dark theme&lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;\n:root { --accent: #2563eb; --radius: 12px; --pad: 16px; }\n.card { background: white; color: #111; border: 2px solid var(--accent); border-radius: var(--radius); padding: var(--pad); margin: calc(var(--pad) / 2); }\n.dark { --accent: #f472b6; background: #111827; color: white; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Custom properties (variables)&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div class=\&quot;card\&quot;&gt;Default theme&lt;/div&gt;\n  &lt;div class=\&quot;card dark\&quot;&gt;Dark theme&lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;\n:root { --accent: #2563eb; --radius: 12px; --pad: 16px; }\n.card { background: white; color: #111; border: 2px solid var(--accent); border-radius: var(--radius); padding: var(--pad); margin: calc(var(--pad) / 2); }\n.dark { --accent: #f472b6; background: #111827; color: white; }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="c-9">9. Transitions and animations</h3>
+<p><code>transition</code> animates a change smoothly (for example on <code>:hover</code>). <code>@keyframes</code> describes an animation step by step and <code>animation</code> plays it (name, duration, timing, repeat count). <code>transform</code> moves, scales and rotates without disturbing the layout.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;button class=&quot;btn&quot;&gt;Hover me&lt;/button&gt;
+  &lt;div class=&quot;spinner&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;pulse&quot;&gt;Pulse&lt;/div&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>body { display: grid; gap: 24px; justify-items: start; padding: 24px; }
+.btn { padding: 12px 24px; border: 0; border-radius: 8px; background: #2563eb; color: white; transition: transform .2s, background .2s; }
+.btn:hover { transform: scale(1.1) rotate(-2deg); background: #1d4ed8; }
+.spinner { width: 40px; height: 40px; border: 5px solid #ddd; border-top-color: #2563eb; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pulse { padding: 12px 24px; background: #fecaca; border-radius: 8px; animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .4; transform: scale(.95); } }
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Transitions and animations&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;button class=\&quot;btn\&quot;&gt;Hover me&lt;/button&gt;\n  &lt;div class=\&quot;spinner\&quot;&gt;&lt;/div&gt;\n  &lt;div class=\&quot;pulse\&quot;&gt;Pulse&lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;body { display: grid; gap: 24px; justify-items: start; padding: 24px; }\n.btn { padding: 12px 24px; border: 0; border-radius: 8px; background: #2563eb; color: white; transition: transform .2s, background .2s; }\n.btn:hover { transform: scale(1.1) rotate(-2deg); background: #1d4ed8; }\n.spinner { width: 40px; height: 40px; border: 5px solid #ddd; border-top-color: #2563eb; border-radius: 50%; animation: spin 1s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }\n.pulse { padding: 12px 24px; background: #fecaca; border-radius: 8px; animation: pulse 1.5s ease-in-out infinite; }\n@keyframes pulse { 50% { opacity: .4; transform: scale(.95); } }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Transitions and animations&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;button class=\&quot;btn\&quot;&gt;Hover me&lt;/button&gt;\n  &lt;div class=\&quot;spinner\&quot;&gt;&lt;/div&gt;\n  &lt;div class=\&quot;pulse\&quot;&gt;Pulse&lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;body { display: grid; gap: 24px; justify-items: start; padding: 24px; }\n.btn { padding: 12px 24px; border: 0; border-radius: 8px; background: #2563eb; color: white; transition: transform .2s, background .2s; }\n.btn:hover { transform: scale(1.1) rotate(-2deg); background: #1d4ed8; }\n.spinner { width: 40px; height: 40px; border: 5px solid #ddd; border-top-color: #2563eb; border-radius: 50%; animation: spin 1s linear infinite; }\n@keyframes spin { to { transform: rotate(360deg); } }\n.pulse { padding: 12px 24px; background: #fecaca; border-radius: 8px; animation: pulse 1.5s ease-in-out infinite; }\n@keyframes pulse { 50% { opacity: .4; transform: scale(.95); } }\n&quot;, &quot;js&quot;: &quot;&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+
+<h2 id="js">JavaScript tutorial</h2>
+<p>JavaScript makes pages interactive. It goes in the <b>script.js</b> tab. Use <code>console.log</code> to look at values: the output appears in the console panel under the editor, so close the preview to read it.</p>
+<ul class="toc"><li><a href="#j-1">Variables, types and operators</a></li><li><a href="#j-2">Functions</a></li><li><a href="#j-3">Arrays and objects</a></li><li><a href="#j-4">Conditions and loops</a></li><li><a href="#j-5">The DOM: finding and changing elements</a></li><li><a href="#j-6">Events</a></li><li><a href="#j-7">Creating and removing elements</a></li><li><a href="#j-8">Timers, promises and async/await</a></li><li><a href="#j-9">Classes, JSON, dates and maths</a></li><li><a href="#j-10">Debugging with the console</a></li></ul>
+<h3 id="j-1">1. Variables, types and operators</h3>
+<p>Declare variables with <code>const</code> (cannot be reassigned) or <code>let</code> (can); avoid <code>var</code>. Main types: number, string, boolean, <code>null</code>, <code>undefined</code>, array and object. Template strings use backticks and <code>${...}</code>. Prefer <code>===</code> over <code>==</code>. <code>console.log</code> prints to the console panel.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;
+  &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>const name = &quot;Ann&quot;;
+let age = 30;
+age += 1;
+const pi = 3.14159;
+const isAdult = age &gt;= 18;
+
+console.log(`Hello ${name}, you are ${age}`);
+console.log(typeof name, typeof age, typeof isAdult, typeof null, typeof undefined);
+console.log(7 / 2, 7 % 3, 2 ** 10, Math.round(pi * 100) / 100);
+console.log(&quot;5&quot; + 1, &quot;5&quot; - 1, 5 === &quot;5&quot;, 5 == &quot;5&quot;);
+console.log(name.toUpperCase(), name.length, &quot;a,b,c&quot;.split(&quot;,&quot;));
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Variables, types and operators&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const name = \&quot;Ann\&quot;;\nlet age = 30;\nage += 1;\nconst pi = 3.14159;\nconst isAdult = age &gt;= 18;\n\nconsole.log(`Hello ${name}, you are ${age}`);\nconsole.log(typeof name, typeof age, typeof isAdult, typeof null, typeof undefined);\nconsole.log(7 / 2, 7 % 3, 2 ** 10, Math.round(pi * 100) / 100);\nconsole.log(\&quot;5\&quot; + 1, \&quot;5\&quot; - 1, 5 === \&quot;5\&quot;, 5 == \&quot;5\&quot;);\nconsole.log(name.toUpperCase(), name.length, \&quot;a,b,c\&quot;.split(\&quot;,\&quot;));\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Variables, types and operators&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const name = \&quot;Ann\&quot;;\nlet age = 30;\nage += 1;\nconst pi = 3.14159;\nconst isAdult = age &gt;= 18;\n\nconsole.log(`Hello ${name}, you are ${age}`);\nconsole.log(typeof name, typeof age, typeof isAdult, typeof null, typeof undefined);\nconsole.log(7 / 2, 7 % 3, 2 ** 10, Math.round(pi * 100) / 100);\nconsole.log(\&quot;5\&quot; + 1, \&quot;5\&quot; - 1, 5 === \&quot;5\&quot;, 5 == \&quot;5\&quot;);\nconsole.log(name.toUpperCase(), name.length, \&quot;a,b,c\&quot;.split(\&quot;,\&quot;));\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-2">2. Functions</h3>
+<p>Functions can be declared (<code>function add(a, b) {}</code>) or written as <em>arrow functions</em> (<code>(a, b) =&gt; a + b</code>). Parameters may have defaults and you can collect extras with <code>...rest</code>. Functions are values, so you can pass them to other functions (callbacks).</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;
+  &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>function add(a, b = 10) {
+  return a + b;
+}
+const square = (x) =&gt; x * x;
+const sum = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0);
+
+console.log(add(1, 2), add(1), square(7), sum(1, 2, 3, 4));
+
+function repeat(n, action) {
+  for (let i = 0; i &lt; n; i++) action(i);
+}
+repeat(3, (i) =&gt; console.log(&quot;step&quot;, i));
+
+const counter = (() =&gt; {
+  let n = 0;
+  return () =&gt; ++n;
+})();
+console.log(counter(), counter(), counter());
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Functions&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function add(a, b = 10) {\n  return a + b;\n}\nconst square = (x) =&gt; x * x;\nconst sum = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0);\n\nconsole.log(add(1, 2), add(1), square(7), sum(1, 2, 3, 4));\n\nfunction repeat(n, action) {\n  for (let i = 0; i &lt; n; i++) action(i);\n}\nrepeat(3, (i) =&gt; console.log(\&quot;step\&quot;, i));\n\nconst counter = (() =&gt; {\n  let n = 0;\n  return () =&gt; ++n;\n})();\nconsole.log(counter(), counter(), counter());\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Functions&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function add(a, b = 10) {\n  return a + b;\n}\nconst square = (x) =&gt; x * x;\nconst sum = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0);\n\nconsole.log(add(1, 2), add(1), square(7), sum(1, 2, 3, 4));\n\nfunction repeat(n, action) {\n  for (let i = 0; i &lt; n; i++) action(i);\n}\nrepeat(3, (i) =&gt; console.log(\&quot;step\&quot;, i));\n\nconst counter = (() =&gt; {\n  let n = 0;\n  return () =&gt; ++n;\n})();\nconsole.log(counter(), counter(), counter());\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-3">3. Arrays and objects</h3>
+<p>Arrays hold ordered lists; objects hold named properties. Use <code>map</code>, <code>filter</code>, <code>find</code>, <code>reduce</code>, <code>sort</code> and <code>includes</code> on arrays. Destructuring (<code>const {a, b} = obj</code>) and spread (<code>...</code>) copy and combine values. <code>JSON.stringify</code> prints them as text.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;
+  &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>const nums = [5, 3, 8, 1];
+console.log(nums.map((n) =&gt; n * 2), nums.filter((n) =&gt; n &gt; 2));
+console.log([...nums].sort((a, b) =&gt; a - b), nums.includes(8), nums.indexOf(3));
+console.log(nums.reduce((a, b) =&gt; a + b, 0), nums.length);
+
+const person = { name: &quot;Ann&quot;, age: 30, tags: [&quot;dev&quot;, &quot;css&quot;] };
+const { name, age } = person;
+console.log(name, age, person.tags[0]);
+const older = { ...person, age: 31 };
+console.log(JSON.stringify(older));
+console.log(Object.keys(person), Object.entries({ a: 1, b: 2 }));
+for (const [k, v] of Object.entries(person)) console.log(k, &quot;=&quot;, v);
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Arrays and objects&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const nums = [5, 3, 8, 1];\nconsole.log(nums.map((n) =&gt; n * 2), nums.filter((n) =&gt; n &gt; 2));\nconsole.log([...nums].sort((a, b) =&gt; a - b), nums.includes(8), nums.indexOf(3));\nconsole.log(nums.reduce((a, b) =&gt; a + b, 0), nums.length);\n\nconst person = { name: \&quot;Ann\&quot;, age: 30, tags: [\&quot;dev\&quot;, \&quot;css\&quot;] };\nconst { name, age } = person;\nconsole.log(name, age, person.tags[0]);\nconst older = { ...person, age: 31 };\nconsole.log(JSON.stringify(older));\nconsole.log(Object.keys(person), Object.entries({ a: 1, b: 2 }));\nfor (const [k, v] of Object.entries(person)) console.log(k, \&quot;=\&quot;, v);\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Arrays and objects&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const nums = [5, 3, 8, 1];\nconsole.log(nums.map((n) =&gt; n * 2), nums.filter((n) =&gt; n &gt; 2));\nconsole.log([...nums].sort((a, b) =&gt; a - b), nums.includes(8), nums.indexOf(3));\nconsole.log(nums.reduce((a, b) =&gt; a + b, 0), nums.length);\n\nconst person = { name: \&quot;Ann\&quot;, age: 30, tags: [\&quot;dev\&quot;, \&quot;css\&quot;] };\nconst { name, age } = person;\nconsole.log(name, age, person.tags[0]);\nconst older = { ...person, age: 31 };\nconsole.log(JSON.stringify(older));\nconsole.log(Object.keys(person), Object.entries({ a: 1, b: 2 }));\nfor (const [k, v] of Object.entries(person)) console.log(k, \&quot;=\&quot;, v);\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-4">4. Conditions and loops</h3>
+<p><code>if / else if / else</code>, <code>switch</code> and the ternary <code>a ? b : c</code> choose; <code>for</code>, <code>while</code>, <code>for...of</code> (values) and <code>for...in</code> (keys) repeat. <code>break</code> leaves a loop and <code>continue</code> skips to the next round. <code>&amp;&amp;</code>, <code>||</code> and <code>??</code> combine conditions and defaults.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;
+  &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>for (let i = 1; i &lt;= 15; i++) {
+  if (i % 15 === 0) console.log(&quot;FizzBuzz&quot;);
+  else if (i % 3 === 0) console.log(&quot;Fizz&quot;);
+  else if (i % 5 === 0) console.log(&quot;Buzz&quot;);
+  else console.log(i);
+}
+
+let n = 1;
+while (n &lt; 100) n *= 2;
+console.log(&quot;first power of two over 100:&quot;, n);
+
+for (const ch of &quot;abc&quot;) console.log(ch);
+
+const day = 3;
+switch (day) {
+  case 1: console.log(&quot;Mon&quot;); break;
+  case 3: console.log(&quot;Wed&quot;); break;
+  default: console.log(&quot;other&quot;);
+}
+const input = null;
+console.log(input ?? &quot;default&quot;, input || &quot;fallback&quot;, day &gt; 2 ? &quot;late&quot; : &quot;early&quot;);
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Conditions and loops&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let i = 1; i &lt;= 15; i++) {\n  if (i % 15 === 0) console.log(\&quot;FizzBuzz\&quot;);\n  else if (i % 3 === 0) console.log(\&quot;Fizz\&quot;);\n  else if (i % 5 === 0) console.log(\&quot;Buzz\&quot;);\n  else console.log(i);\n}\n\nlet n = 1;\nwhile (n &lt; 100) n *= 2;\nconsole.log(\&quot;first power of two over 100:\&quot;, n);\n\nfor (const ch of \&quot;abc\&quot;) console.log(ch);\n\nconst day = 3;\nswitch (day) {\n  case 1: console.log(\&quot;Mon\&quot;); break;\n  case 3: console.log(\&quot;Wed\&quot;); break;\n  default: console.log(\&quot;other\&quot;);\n}\nconst input = null;\nconsole.log(input ?? \&quot;default\&quot;, input || \&quot;fallback\&quot;, day &gt; 2 ? \&quot;late\&quot; : \&quot;early\&quot;);\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Conditions and loops&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;for (let i = 1; i &lt;= 15; i++) {\n  if (i % 15 === 0) console.log(\&quot;FizzBuzz\&quot;);\n  else if (i % 3 === 0) console.log(\&quot;Fizz\&quot;);\n  else if (i % 5 === 0) console.log(\&quot;Buzz\&quot;);\n  else console.log(i);\n}\n\nlet n = 1;\nwhile (n &lt; 100) n *= 2;\nconsole.log(\&quot;first power of two over 100:\&quot;, n);\n\nfor (const ch of \&quot;abc\&quot;) console.log(ch);\n\nconst day = 3;\nswitch (day) {\n  case 1: console.log(\&quot;Mon\&quot;); break;\n  case 3: console.log(\&quot;Wed\&quot;); break;\n  default: console.log(\&quot;other\&quot;);\n}\nconst input = null;\nconsole.log(input ?? \&quot;default\&quot;, input || \&quot;fallback\&quot;, day &gt; 2 ? \&quot;late\&quot; : \&quot;early\&quot;);\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-5">5. The DOM: finding and changing elements</h3>
+<p>The DOM is the live tree of elements. <code>document.getElementById</code>, <code>querySelector</code> and <code>querySelectorAll</code> find them. Change <code>textContent</code> (plain text) or <code>innerHTML</code> (HTML), the <code>style</code> property, attributes, and CSS classes with <code>classList.add/remove/toggle</code>.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;h1&gt;Original title&lt;/h1&gt;
+  &lt;ul&gt;&lt;li&gt;a&lt;/li&gt;&lt;li&gt;b&lt;/li&gt;&lt;li&gt;c&lt;/li&gt;&lt;/ul&gt;
+  &lt;img width=&quot;30&quot; height=&quot;30&quot; src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Crect width=&#x27;30&#x27; height=&#x27;30&#x27; fill=&#x27;%2316a34a&#x27;/%3E%3C/svg%3E&quot;&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>.even { background: #fef08a; }
+li { padding: 4px 8px; }
+</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>const title = document.querySelector(&quot;h1&quot;);
+title.textContent = &quot;Changed by JavaScript&quot;;
+title.style.color = &quot;tomato&quot;;
+
+const items = document.querySelectorAll(&quot;li&quot;);
+items.forEach((li, i) =&gt; {
+  li.textContent = &quot;Item &quot; + (i + 1);
+  if (i % 2 === 0) li.classList.add(&quot;even&quot;);
+});
+
+document.querySelector(&quot;img&quot;).setAttribute(&quot;alt&quot;, &quot;A square&quot;);
+console.log(items.length, title.className, document.title);
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;The DOM: finding and changing elements&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Original title&lt;/h1&gt;\n  &lt;ul&gt;&lt;li&gt;a&lt;/li&gt;&lt;li&gt;b&lt;/li&gt;&lt;li&gt;c&lt;/li&gt;&lt;/ul&gt;\n  &lt;img width=\&quot;30\&quot; height=\&quot;30\&quot; src=\&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Crect width=&#x27;30&#x27; height=&#x27;30&#x27; fill=&#x27;%2316a34a&#x27;/%3E%3C/svg%3E\&quot;&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.even { background: #fef08a; }\nli { padding: 4px 8px; }\n&quot;, &quot;js&quot;: &quot;const title = document.querySelector(\&quot;h1\&quot;);\ntitle.textContent = \&quot;Changed by JavaScript\&quot;;\ntitle.style.color = \&quot;tomato\&quot;;\n\nconst items = document.querySelectorAll(\&quot;li\&quot;);\nitems.forEach((li, i) =&gt; {\n  li.textContent = \&quot;Item \&quot; + (i + 1);\n  if (i % 2 === 0) li.classList.add(\&quot;even\&quot;);\n});\n\ndocument.querySelector(\&quot;img\&quot;).setAttribute(\&quot;alt\&quot;, \&quot;A square\&quot;);\nconsole.log(items.length, title.className, document.title);\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;The DOM: finding and changing elements&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Original title&lt;/h1&gt;\n  &lt;ul&gt;&lt;li&gt;a&lt;/li&gt;&lt;li&gt;b&lt;/li&gt;&lt;li&gt;c&lt;/li&gt;&lt;/ul&gt;\n  &lt;img width=\&quot;30\&quot; height=\&quot;30\&quot; src=\&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Crect width=&#x27;30&#x27; height=&#x27;30&#x27; fill=&#x27;%2316a34a&#x27;/%3E%3C/svg%3E\&quot;&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;.even { background: #fef08a; }\nli { padding: 4px 8px; }\n&quot;, &quot;js&quot;: &quot;const title = document.querySelector(\&quot;h1\&quot;);\ntitle.textContent = \&quot;Changed by JavaScript\&quot;;\ntitle.style.color = \&quot;tomato\&quot;;\n\nconst items = document.querySelectorAll(\&quot;li\&quot;);\nitems.forEach((li, i) =&gt; {\n  li.textContent = \&quot;Item \&quot; + (i + 1);\n  if (i % 2 === 0) li.classList.add(\&quot;even\&quot;);\n});\n\ndocument.querySelector(\&quot;img\&quot;).setAttribute(\&quot;alt\&quot;, \&quot;A square\&quot;);\nconsole.log(items.length, title.className, document.title);\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-6">6. Events</h3>
+<p><code>addEventListener(type, handler)</code> runs a function when something happens: <code>click</code>, <code>input</code>, <code>change</code>, <code>submit</code>, <code>keydown</code>, <code>mouseover</code>, <code>DOMContentLoaded</code>... The handler receives an <em>event</em> object with details such as <code>event.target</code> and <code>event.key</code>. <em>Event delegation</em> puts one listener on a parent to handle many children.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;div id=&quot;box&quot;&gt;Click me&lt;/div&gt;
+  &lt;input id=&quot;text&quot; placeholder=&quot;type here&quot;&gt; &lt;span id=&quot;echo&quot;&gt;&lt;/span&gt;
+  &lt;ul id=&quot;list&quot;&gt;&lt;li&gt;Tap&lt;/li&gt;&lt;li&gt;these&lt;/li&gt;&lt;li&gt;items&lt;/li&gt;&lt;/ul&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>#box { width: 220px; height: 80px; background: #dbeafe; display: grid; place-items: center; margin-bottom: 12px; cursor: pointer; }
+li { cursor: pointer; padding: 4px; }
+li.on { background: #bbf7d0; }
+</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>const box = document.getElementById(&quot;box&quot;);
+const input = document.getElementById(&quot;text&quot;);
+const list = document.getElementById(&quot;list&quot;);
+
+box.addEventListener(&quot;click&quot;, (e) =&gt; {
+  box.textContent = &quot;Clicked at &quot; + e.offsetX + &quot;,&quot; + e.offsetY;
+});
+
+input.addEventListener(&quot;input&quot;, () =&gt; {
+  document.getElementById(&quot;echo&quot;).textContent = input.value.toUpperCase();
+});
+
+document.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+  console.log(&quot;key:&quot;, e.key);
+});
+
+list.addEventListener(&quot;click&quot;, (e) =&gt; {
+  if (e.target.tagName === &quot;LI&quot;) e.target.classList.toggle(&quot;on&quot;);
+});
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Events&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div id=\&quot;box\&quot;&gt;Click me&lt;/div&gt;\n  &lt;input id=\&quot;text\&quot; placeholder=\&quot;type here\&quot;&gt; &lt;span id=\&quot;echo\&quot;&gt;&lt;/span&gt;\n  &lt;ul id=\&quot;list\&quot;&gt;&lt;li&gt;Tap&lt;/li&gt;&lt;li&gt;these&lt;/li&gt;&lt;li&gt;items&lt;/li&gt;&lt;/ul&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;#box { width: 220px; height: 80px; background: #dbeafe; display: grid; place-items: center; margin-bottom: 12px; cursor: pointer; }\nli { cursor: pointer; padding: 4px; }\nli.on { background: #bbf7d0; }\n&quot;, &quot;js&quot;: &quot;const box = document.getElementById(\&quot;box\&quot;);\nconst input = document.getElementById(\&quot;text\&quot;);\nconst list = document.getElementById(\&quot;list\&quot;);\n\nbox.addEventListener(\&quot;click\&quot;, (e) =&gt; {\n  box.textContent = \&quot;Clicked at \&quot; + e.offsetX + \&quot;,\&quot; + e.offsetY;\n});\n\ninput.addEventListener(\&quot;input\&quot;, () =&gt; {\n  document.getElementById(\&quot;echo\&quot;).textContent = input.value.toUpperCase();\n});\n\ndocument.addEventListener(\&quot;keydown\&quot;, (e) =&gt; {\n  console.log(\&quot;key:\&quot;, e.key);\n});\n\nlist.addEventListener(\&quot;click\&quot;, (e) =&gt; {\n  if (e.target.tagName === \&quot;LI\&quot;) e.target.classList.toggle(\&quot;on\&quot;);\n});\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Events&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div id=\&quot;box\&quot;&gt;Click me&lt;/div&gt;\n  &lt;input id=\&quot;text\&quot; placeholder=\&quot;type here\&quot;&gt; &lt;span id=\&quot;echo\&quot;&gt;&lt;/span&gt;\n  &lt;ul id=\&quot;list\&quot;&gt;&lt;li&gt;Tap&lt;/li&gt;&lt;li&gt;these&lt;/li&gt;&lt;li&gt;items&lt;/li&gt;&lt;/ul&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;#box { width: 220px; height: 80px; background: #dbeafe; display: grid; place-items: center; margin-bottom: 12px; cursor: pointer; }\nli { cursor: pointer; padding: 4px; }\nli.on { background: #bbf7d0; }\n&quot;, &quot;js&quot;: &quot;const box = document.getElementById(\&quot;box\&quot;);\nconst input = document.getElementById(\&quot;text\&quot;);\nconst list = document.getElementById(\&quot;list\&quot;);\n\nbox.addEventListener(\&quot;click\&quot;, (e) =&gt; {\n  box.textContent = \&quot;Clicked at \&quot; + e.offsetX + \&quot;,\&quot; + e.offsetY;\n});\n\ninput.addEventListener(\&quot;input\&quot;, () =&gt; {\n  document.getElementById(\&quot;echo\&quot;).textContent = input.value.toUpperCase();\n});\n\ndocument.addEventListener(\&quot;keydown\&quot;, (e) =&gt; {\n  console.log(\&quot;key:\&quot;, e.key);\n});\n\nlist.addEventListener(\&quot;click\&quot;, (e) =&gt; {\n  if (e.target.tagName === \&quot;LI\&quot;) e.target.classList.toggle(\&quot;on\&quot;);\n});\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-7">7. Creating and removing elements</h3>
+<p><code>document.createElement</code> makes an element, <code>append</code> / <code>prepend</code> / <code>before</code> adds it, and <code>remove()</code> deletes it. Build lists from data by looping over an array. Setting <code>innerHTML</code> with user text is unsafe; use <code>textContent</code> for anything a user typed.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;div id=&quot;grid&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">style.css</p>
+<pre class="ex"><code>#grid { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px; }
+.card { display: grid; gap: 6px; padding: 12px; border: 1px solid #ccc; border-radius: 8px; }
+</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>const products = [
+  { name: &quot;Pen&quot;, price: 1.5 },
+  { name: &quot;Book&quot;, price: 12 },
+  { name: &quot;Lamp&quot;, price: 30 },
+];
+const grid = document.getElementById(&quot;grid&quot;);
+
+products.forEach((p) =&gt; {
+  const card = document.createElement(&quot;div&quot;);
+  card.className = &quot;card&quot;;
+  const h = document.createElement(&quot;strong&quot;);
+  h.textContent = p.name;
+  const price = document.createElement(&quot;span&quot;);
+  price.textContent = &quot;$&quot; + p.price.toFixed(2);
+  const rm = document.createElement(&quot;button&quot;);
+  rm.textContent = &quot;Remove&quot;;
+  rm.onclick = () =&gt; card.remove();
+  card.append(h, price, rm);
+  grid.append(card);
+});
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Creating and removing elements&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div id=\&quot;grid\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;#grid { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px; }\n.card { display: grid; gap: 6px; padding: 12px; border: 1px solid #ccc; border-radius: 8px; }\n&quot;, &quot;js&quot;: &quot;const products = [\n  { name: \&quot;Pen\&quot;, price: 1.5 },\n  { name: \&quot;Book\&quot;, price: 12 },\n  { name: \&quot;Lamp\&quot;, price: 30 },\n];\nconst grid = document.getElementById(\&quot;grid\&quot;);\n\nproducts.forEach((p) =&gt; {\n  const card = document.createElement(\&quot;div\&quot;);\n  card.className = \&quot;card\&quot;;\n  const h = document.createElement(\&quot;strong\&quot;);\n  h.textContent = p.name;\n  const price = document.createElement(\&quot;span\&quot;);\n  price.textContent = \&quot;$\&quot; + p.price.toFixed(2);\n  const rm = document.createElement(\&quot;button\&quot;);\n  rm.textContent = \&quot;Remove\&quot;;\n  rm.onclick = () =&gt; card.remove();\n  card.append(h, price, rm);\n  grid.append(card);\n});\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Creating and removing elements&lt;/title&gt;\n  &lt;link rel=\&quot;stylesheet\&quot; href=\&quot;style.css\&quot;&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div id=\&quot;grid\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;#grid { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px; }\n.card { display: grid; gap: 6px; padding: 12px; border: 1px solid #ccc; border-radius: 8px; }\n&quot;, &quot;js&quot;: &quot;const products = [\n  { name: \&quot;Pen\&quot;, price: 1.5 },\n  { name: \&quot;Book\&quot;, price: 12 },\n  { name: \&quot;Lamp\&quot;, price: 30 },\n];\nconst grid = document.getElementById(\&quot;grid\&quot;);\n\nproducts.forEach((p) =&gt; {\n  const card = document.createElement(\&quot;div\&quot;);\n  card.className = \&quot;card\&quot;;\n  const h = document.createElement(\&quot;strong\&quot;);\n  h.textContent = p.name;\n  const price = document.createElement(\&quot;span\&quot;);\n  price.textContent = \&quot;$\&quot; + p.price.toFixed(2);\n  const rm = document.createElement(\&quot;button\&quot;);\n  rm.textContent = \&quot;Remove\&quot;;\n  rm.onclick = () =&gt; card.remove();\n  card.append(h, price, rm);\n  grid.append(card);\n});\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-8">8. Timers, promises and async/await</h3>
+<p><code>setTimeout</code> runs code once later and <code>setInterval</code> repeatedly (stop with <code>clearTimeout</code> / <code>clearInterval</code>). A <code>Promise</code> represents a value that arrives later; <code>async</code> functions use <code>await</code> to wait for one without blocking the page. <code>fetch(url)</code> loads data from servers that allow cross-site requests (CORS).</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;
+  &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>const wait = (ms) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));
+
+async function main() {
+  console.log(&quot;start&quot;);
+  await wait(500);
+  console.log(&quot;500ms later&quot;);
+  const results = await Promise.all([wait(300).then(() =&gt; &quot;a&quot;), wait(100).then(() =&gt; &quot;b&quot;)]);
+  console.log(&quot;all done:&quot;, results);
+  try {
+    await Promise.reject(new Error(&quot;something failed&quot;));
+  } catch (err) {
+    console.log(&quot;caught:&quot;, err.message);
+  }
+}
+main();
+
+setTimeout(() =&gt; console.log(&quot;timeout fired&quot;), 200);
+console.log(&quot;this prints before the timeout&quot;);
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Timers, promises and async/await&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const wait = (ms) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));\n\nasync function main() {\n  console.log(\&quot;start\&quot;);\n  await wait(500);\n  console.log(\&quot;500ms later\&quot;);\n  const results = await Promise.all([wait(300).then(() =&gt; \&quot;a\&quot;), wait(100).then(() =&gt; \&quot;b\&quot;)]);\n  console.log(\&quot;all done:\&quot;, results);\n  try {\n    await Promise.reject(new Error(\&quot;something failed\&quot;));\n  } catch (err) {\n    console.log(\&quot;caught:\&quot;, err.message);\n  }\n}\nmain();\n\nsetTimeout(() =&gt; console.log(\&quot;timeout fired\&quot;), 200);\nconsole.log(\&quot;this prints before the timeout\&quot;);\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Timers, promises and async/await&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;const wait = (ms) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));\n\nasync function main() {\n  console.log(\&quot;start\&quot;);\n  await wait(500);\n  console.log(\&quot;500ms later\&quot;);\n  const results = await Promise.all([wait(300).then(() =&gt; \&quot;a\&quot;), wait(100).then(() =&gt; \&quot;b\&quot;)]);\n  console.log(\&quot;all done:\&quot;, results);\n  try {\n    await Promise.reject(new Error(\&quot;something failed\&quot;));\n  } catch (err) {\n    console.log(\&quot;caught:\&quot;, err.message);\n  }\n}\nmain();\n\nsetTimeout(() =&gt; console.log(\&quot;timeout fired\&quot;), 200);\nconsole.log(\&quot;this prints before the timeout\&quot;);\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-9">9. Classes, JSON, dates and maths</h3>
+<p><code>class</code> bundles data and behaviour; <code>extends</code> inherits. <code>JSON.stringify</code> / <code>JSON.parse</code> convert between objects and text. <code>Math</code> offers <code>random</code>, <code>floor</code>, <code>max</code>... and <code>Date</code> works with times. Note that the preview runs in a sandbox, so <code>localStorage</code> and cookies are not available (wrap them in <code>try/catch</code>).</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;
+  &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>class Animal {
+  constructor(name) { this.name = name; }
+  speak() { return `${this.name} makes a sound`; }
+}
+class Dog extends Animal {
+  speak() { return `${this.name} barks`; }
+}
+console.log(new Animal(&quot;Generic&quot;).speak(), &quot;|&quot;, new Dog(&quot;Rex&quot;).speak());
+
+const text = JSON.stringify({ a: 1, list: [1, 2], ok: true });
+console.log(text, JSON.parse(text).list.length);
+
+console.log(Math.max(3, 9, 4), Math.floor(2.7), Math.ceil(2.1), Math.abs(-5));
+console.log(Math.floor(Math.random() * 6) + 1, &quot;(random dice roll)&quot;);
+const d = new Date(2026, 0, 31);
+console.log(d.getFullYear(), d.getMonth() + 1, d.toDateString());
+
+try {
+  localStorage.setItem(&quot;k&quot;, &quot;v&quot;);
+} catch (e) {
+  console.log(&quot;storage unavailable in the sandbox&quot;);
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Classes, JSON, dates and maths&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {\n  speak() { return `${this.name} barks`; }\n}\nconsole.log(new Animal(\&quot;Generic\&quot;).speak(), \&quot;|\&quot;, new Dog(\&quot;Rex\&quot;).speak());\n\nconst text = JSON.stringify({ a: 1, list: [1, 2], ok: true });\nconsole.log(text, JSON.parse(text).list.length);\n\nconsole.log(Math.max(3, 9, 4), Math.floor(2.7), Math.ceil(2.1), Math.abs(-5));\nconsole.log(Math.floor(Math.random() * 6) + 1, \&quot;(random dice roll)\&quot;);\nconst d = new Date(2026, 0, 31);\nconsole.log(d.getFullYear(), d.getMonth() + 1, d.toDateString());\n\ntry {\n  localStorage.setItem(\&quot;k\&quot;, \&quot;v\&quot;);\n} catch (e) {\n  console.log(\&quot;storage unavailable in the sandbox\&quot;);\n}\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Classes, JSON, dates and maths&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {\n  speak() { return `${this.name} barks`; }\n}\nconsole.log(new Animal(\&quot;Generic\&quot;).speak(), \&quot;|\&quot;, new Dog(\&quot;Rex\&quot;).speak());\n\nconst text = JSON.stringify({ a: 1, list: [1, 2], ok: true });\nconsole.log(text, JSON.parse(text).list.length);\n\nconsole.log(Math.max(3, 9, 4), Math.floor(2.7), Math.ceil(2.1), Math.abs(-5));\nconsole.log(Math.floor(Math.random() * 6) + 1, \&quot;(random dice roll)\&quot;);\nconst d = new Date(2026, 0, 31);\nconsole.log(d.getFullYear(), d.getMonth() + 1, d.toDateString());\n\ntry {\n  localStorage.setItem(\&quot;k\&quot;, \&quot;v\&quot;);\n} catch (e) {\n  console.log(\&quot;storage unavailable in the sandbox\&quot;);\n}\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+<h3 id="j-10">10. Debugging with the console</h3>
+<p>Use <code>console.log</code> for values, <code>console.warn</code> and <code>console.error</code> for problems. Errors you do not catch are shown in red with the line in <code>script.js</code>. <code>try/catch</code> handles errors, <code>throw new Error(...)</code> raises one, and <code>typeof</code> checks a value before you use it.</p>
+<p class="lbl">index.html (body)</p>
+<pre class="ex"><code>  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;
+  &lt;div id=&quot;out&quot;&gt;&lt;/div&gt;</code></pre>
+<p class="lbl">script.js</p>
+<pre class="ex"><code>function parseAge(text) {
+  const n = Number(text);
+  if (Number.isNaN(n)) throw new Error(&quot;Not a number: &quot; + text);
+  return n;
+}
+
+for (const t of [&quot;42&quot;, &quot;abc&quot;]) {
+  try {
+    console.log(&quot;age&quot;, parseAge(t));
+  } catch (err) {
+    console.error(err.message);
+  }
+}
+
+console.warn(&quot;a warning&quot;);
+console.log([1, { a: 2 }], null, undefined, typeof undefinedVariable);
+console.log(missingFunction());   // uncaught error: shown in red with its line
+</code></pre>
+<p><button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Debugging with the console&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function parseAge(text) {\n  const n = Number(text);\n  if (Number.isNaN(n)) throw new Error(\&quot;Not a number: \&quot; + text);\n  return n;\n}\n\nfor (const t of [\&quot;42\&quot;, \&quot;abc\&quot;]) {\n  try {\n    console.log(\&quot;age\&quot;, parseAge(t));\n  } catch (err) {\n    console.error(err.message);\n  }\n}\n\nconsole.warn(\&quot;a warning\&quot;);\nconsole.log([1, { a: 2 }], null, undefined, typeof undefinedVariable);\nconsole.log(missingFunction());   // uncaught error: shown in red with its line\n&quot;}" data-m="run">Show result here</button> <button class="small try" data-d="{&quot;html&quot;: &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;en\&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=\&quot;utf-8\&quot;&gt;\n  &lt;meta name=\&quot;viewport\&quot; content=\&quot;width=device-width, initial-scale=1\&quot;&gt;\n  &lt;title&gt;Debugging with the console&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;p&gt;Open the console (close this preview) to see the output.&lt;/p&gt;\n  &lt;div id=\&quot;out\&quot;&gt;&lt;/div&gt;\n  &lt;script src=\&quot;script.js\&quot;&gt;&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n&quot;, &quot;css&quot;: &quot;&quot;, &quot;js&quot;: &quot;function parseAge(text) {\n  const n = Number(text);\n  if (Number.isNaN(n)) throw new Error(\&quot;Not a number: \&quot; + text);\n  return n;\n}\n\nfor (const t of [\&quot;42\&quot;, \&quot;abc\&quot;]) {\n  try {\n    console.log(\&quot;age\&quot;, parseAge(t));\n  } catch (err) {\n    console.error(err.message);\n  }\n}\n\nconsole.warn(\&quot;a warning\&quot;);\nconsole.log([1, { a: 2 }], null, undefined, typeof undefinedVariable);\nconsole.log(missingFunction());   // uncaught error: shown in red with its line\n&quot;}" data-m="open">Open in playground</button></p>
+<div class="res" hidden></div>
+
+<h2 id="next">Where next</h2>
+<ul>
+<li>Change one example at a time and run it again; small experiments teach faster than reading.</li>
+<li>The <a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">MDN Learn Web Development</a> pages are the standard reference for every tag, property and function used here.</li>
+<li>Build something small: a tip calculator, a quiz, a stopwatch, a personal profile page. Use <b>Download page</b> to keep it.</li>
+</ul>
+</main>
+<script>
+function combine(d){
+  var h=d.html,u1=false,u2=false,js=d.js.replace(/<\/script/gi,'<\\/script');
+  h=h.replace(/<link\b[^>]*href\s*=\s*["']?style\.css["']?[^>]*>/i,function(){u1=true;return '<style>\n'+d.css+'\n</style>'});
+  h=h.replace(/<script\b[^>]*src\s*=\s*["']?script\.js["']?[^>]*>\s*<\/script>/i,function(){u2=true;return '<script>\n'+js+'\n<\/script>'});
+  if(!u1&&d.css.trim())h=h.replace(/<\/head>/i,function(){return '<style>\n'+d.css+'\n</style>\n</head>'});
+  if(!u2&&js.trim())h=h.replace(/<\/body>/i,function(){return '<script>\n'+js+'\n<\/script>\n</body>'});
+  return h;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.try');if(!b)return;
+  var d=JSON.parse(b.dataset.d);
+  if(b.dataset.m==='open'){
+    try{sessionStorage.setItem('web-pending',JSON.stringify(d))}catch(x){}
+    location.href='index.html';return;
+  }
+  var box=b.parentNode.nextElementSibling;
+  if(!box.hidden){box.hidden=true;box.innerHTML='';b.textContent='Show result here';return}
+  var f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-modals allow-forms');f.title='Result';
+  f.srcdoc=combine(d);box.appendChild(f);box.hidden=false;b.textContent='Hide result';
+});
+</script>
+</body></html>
