@@ -352,18 +352,7 @@ function template(n){
   const base = n.split('/').pop().replace(/\.[^.]+$/, ''), k = kindOf(n);
   return CFG.template(n, base, k);
 }
-function newFile(){
-  const n = (prompt('New file name (for example ' + CFG.newDefault + '):', CFG.newDefault) || '').trim();
-  if(!n) return;
-  if(!validName(n)){ alert('Use letters, digits, - _ . and / in the name, and one of these endings: ' + CFG.exts.map(x => '.' + x).join(' ')); return; }
-  if(n in proj.files){ alert(n + ' already exists.'); show(n); return; }
-  proj.files[n] = template(n); proj.order.push(n); show(n); code.focus();
-}
-function renameFile(){
-  const o = cur, n = (prompt('Rename ' + o + ' to:', o) || '').trim();
-  if(!n || n === o) return;
-  if(!validName(n)){ alert('Use letters, digits, - _ . and / in the name, and one of these endings: ' + CFG.exts.map(x => '.' + x).join(' ')); return; }
-  if(n in proj.files){ alert(n + ' already exists.'); return; }
+function doRename(o, n){
   proj.files[o] = code.value;
   const i = proj.order.indexOf(o); proj.order[i] = n; proj.files[n] = proj.files[o]; delete proj.files[o];
   // update references such as href="old.css", src="old.js" or <a href="old.html"> in every file
@@ -373,11 +362,50 @@ function renameFile(){
   cur = n; show(n, true);
   addRow('sys', [document.createTextNode('Renamed ' + o + ' to ' + n + '. ' + (changed ? 'Updated ' + changed + ' reference' + (changed > 1 ? 's' : '') + ' in other files.' : 'No other file referred to it.'))], {});
 }
+
+function dlg(opt){
+  const ov = document.getElementById('dlg'), t = document.getElementById('dlg-t'), inp = document.getElementById('dlg-i'),
+        err = document.getElementById('dlg-e'), ok = document.getElementById('dlg-ok'), no = document.getElementById('dlg-no'), msg = document.getElementById('dlg-m');
+  t.textContent = opt.title; msg.textContent = opt.message || ''; msg.hidden = !opt.message;
+  inp.hidden = !opt.input; inp.value = opt.value || ''; err.textContent = ''; ok.textContent = opt.ok || 'OK'; ok.className = opt.danger ? 'danger' : 'pri';
+  no.hidden = !!opt.noCancel;
+  ov.classList.add('on');
+  const back = document.activeElement;
+  function close(){ ov.classList.remove('on'); ok.onclick = no.onclick = ov.onclick = null; document.removeEventListener('keydown', onKey, true); if(back && back.focus) back.focus({preventScroll:true}); }
+  function submit(){
+    const v = inp.value.trim();
+    if(opt.input){ const e = opt.check ? opt.check(v) : ''; if(e){ err.textContent = e; inp.focus(); return; } }
+    close(); if(opt.done) opt.done(v);
+  }
+  ok.onclick = submit; no.onclick = close;
+  ov.onclick = e => { if(e.target === ov) close(); };
+  function onKey(e){ if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); } else if(e.key === 'Enter' && e.target !== no){ e.preventDefault(); e.stopPropagation(); submit(); } }
+  document.addEventListener('keydown', onKey, true);
+  setTimeout(() => {
+    if(opt.input){ inp.focus(); const dot = inp.value.lastIndexOf('.'), sl = inp.value.lastIndexOf('/') + 1; inp.setSelectionRange(opt.value ? sl : 0, opt.value && dot > sl ? dot : inp.value.length); } else ok.focus();
+  }, 30);
+}
+const NAME_HELP = 'Use letters, digits, - _ . and / in the name, and end it with ' + CFG.exts.map(x => '.' + x).join(', ') + '.';
+function nameError(n, old){
+  if(!n) return 'Type a file name.';
+  if(!validName(n)) return NAME_HELP;
+  if(n !== old && n in proj.files) return n + ' already exists.';
+  return '';
+}
+function newFile(){
+  dlg({title:'New file', message:'Name the file. A folder is fine, for example js/menu.js.', input:true, value:CFG.newDefault, ok:'Create', check:n => nameError(n),
+    done:n => { proj.files[n] = template(n); proj.order.push(n); show(n); code.focus(); }});
+}
+function renameFile(){
+  const o = cur;
+  dlg({title:'Rename file', message:'Links to ' + o + ' in your other files are updated too.', input:true, value:o, ok:'Rename', check:n => n === o ? '' : nameError(n, o), done:n => { if(n !== o) doRename(o, n); }});
+}
 function deleteFile(){
-  if(proj.order.length < 2){ alert('A project needs at least one file.'); return; }
-  if(!confirm('Delete ' + cur + '?')) return;
-  const i = proj.order.indexOf(cur); proj.order.splice(i, 1); delete proj.files[cur];
-  const n = proj.order[Math.min(i, proj.order.length - 1)]; cur = ''; show(n, true);
+  if(proj.order.length < 2){ dlg({title:'Cannot delete', message:'A project needs at least one file.', ok:'OK', noCancel:true}); return; }
+  const f = cur;
+  dlg({title:'Delete file', message:'Delete ' + f + '? This cannot be undone.', ok:'Delete', danger:true, done:() => {
+    const i = proj.order.indexOf(f); proj.order.splice(i, 1); delete proj.files[f];
+    const n = proj.order[Math.min(i, proj.order.length - 1)]; cur = ''; show(n, true); }});
 }
 $('newf').onclick = newFile; $('renf').onclick = renameFile; $('delf').onclick = deleteFile;
 
@@ -408,7 +436,7 @@ $('dl-all').onclick = () => { proj.files[cur] = code.value; download(CFG.zipName
 $('open').onchange = async e => {
   for(const f of e.target.files){
     const n = f.name;
-    if(!validName(n)){ alert('Cannot open ' + n + ': only ' + CFG.exts.map(x => '.' + x).join(' ') + ' files are supported.'); continue; }
+    if(!validName(n)){ addRow('warn', [document.createTextNode('Cannot open ' + n + ': only ' + CFG.exts.map(x => '.' + x).join(' ') + ' files are supported.')], {}); continue; }
     proj.files[cur] = code.value;
     if(!(n in proj.files)) proj.order.push(n);
     proj.files[n] = await f.text(); show(n, true);
@@ -498,5 +526,7 @@ window.addEventListener('message', e => {
   }
   handleMsg(d);
 });
-$('dl-page').onclick = () => { const n = pickPage(); if(!n){ alert('There is no HTML file.'); return; } download('page.html', build(n), 'text/html'); };
+$('dl-page').onclick = () => { const n = pickPage(); if(!n){ dlg({title:'No page', message:'There is no HTML file in the project.', noCancel:true}); return; } download('page.html', build(n), 'text/html'); };
 setCmdState();
+
+;(function(){var t=document.getElementById('tabs');if(t)t.addEventListener('wheel',function(e){if(e.deltaY&&!e.deltaX){t.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});})();
