@@ -39,6 +39,14 @@ b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark
 </main>
 <div id="run-overlay" role="dialog" aria-label="Preview"><button id="close-run" title="Close preview (Esc)">&#10005; Close</button>
 <iframe id="frame" title="Preview" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads"></iframe></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="dbox"><h2 id="dlg-t"></h2><p id="dlg-m"></p><input id="dlg-i" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="File name"><div id="dlg-e" role="alert"></div><div class="dbtn"><button id="dlg-no" type="button">Cancel</button><button id="dlg-ok" type="button" class="pri">OK</button></div></div></div>
+<style>#dlg{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}#dlg.on{display:flex}
+.dbox{background:var(--bg,#fff);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:100%;max-width:380px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dbox h2{margin:0 0 6px;font-size:16px}.dbox p{margin:0 0 12px;font-size:13px;color:var(--mute)}.dbox p[hidden],.dbox input[hidden],.dbox button[hidden]{display:none}
+.dbox input{width:100%;box-sizing:border-box;padding:9px 10px;font:14px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}.dbox input:focus{outline:2px solid var(--acc);outline-offset:0}
+#dlg-e{min-height:18px;margin-top:6px;font-size:12px;color:#d1242f}.dbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.dbtn button{padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px;cursor:pointer}.dbtn .pri{background:var(--acc);border-color:var(--acc);color:#fff}.dbtn .danger{background:#d1242f;border-color:#d1242f;color:#fff}</style>
+
 <style id="ep-css">
 /* ---- editor extras: line numbers, word wrap, auto-complete (all in this page, no changes to app.js) ---- */
 .editor{--gd:2;--gw:calc(var(--gd) * 1ch + 24px);--sb:0px}
